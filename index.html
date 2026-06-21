@@ -15,16 +15,10 @@
     <meta name="google-site-verification" content="E8KZ2Hi2Q31Ihxsu99ZaF5VMu063WJyc0kOMP9wi6As" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Կայքի վերնագիրը (երևում է Google-ի որոնման արդյունքներում) -->
     <title>Gndevank Canyon Resort | Հանգիստ Գնդեվանքում</title>
-    
-    <!-- Կայքի նկարագրությունը (SEO-ի համար ավելի լավ տարբերակ) -->
     <meta name="description" content="Բարի գալուստ Gndevank Canyon Resort: Վայելեք հրաշալի հանգիստ բնության գրկում՝ Գնդեվանքի կիրճում: Ամրագրեք հիմա:">
-    
-    <!-- Բանալի բառեր (Keywords) -->
     <meta name="keywords" content="Gndevank, resort, Գնդեվանք, հանգստյան տուն, կանյոն, հանգիստ, հյուրատուն">
 
-    <!-- Տառատեսակների միացումը -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -1009,6 +1003,9 @@
     <div class="hero-slide active" style="background-image:url('https://i.ibb.co/cXr9Jg3Y/image.jpg')"></div>
     <div class="hero-slide" style="background-image:url('https://i.ibb.co/99bg20GP/image.jpg')"></div>
     <div class="hero-slide" style="background-image:url('https://i.ibb.co/zThvBbH1/image.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://i.ibb.co/mCK8DwQV/1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://i.ibb.co/DHPgrTSy/2.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://i.ibb.co/VYJWXMQj/4.jpg')"></div>
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
@@ -1097,6 +1094,19 @@
       </div>
       <div class="gallery-item" onclick="openLightbox(6)">
         <img src="https://i.ibb.co/JRLKZ45X/image.jpg" alt="Ննջասենյակ" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-zoom-icon">⊕</span></div>
+      </div>
+      <!-- 3 NEW IMAGES -->
+      <div class="gallery-item" onclick="openLightbox(7)">
+        <img src="https://i.ibb.co/mCK8DwQV/1.jpg" alt="Տեսարան 1" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-zoom-icon">⊕</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(8)">
+        <img src="https://i.ibb.co/DHPgrTSy/2.jpg" alt="Տեսարան 2" loading="lazy">
+        <div class="gallery-item-overlay"><span class="gallery-zoom-icon">⊕</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(9)">
+        <img src="https://i.ibb.co/VYJWXMQj/4.jpg" alt="Տեսարան 3" loading="lazy">
         <div class="gallery-item-overlay"><span class="gallery-zoom-icon">⊕</span></div>
       </div>
     </div>
@@ -1367,7 +1377,7 @@ const i18n = {
 
 let currentLang = 'hy';
 let currentCurrency = 'AMD';
-let exchangeRates = { USD: 0.00261, EUR: 0.00240 }; // fallback rates
+let exchangeRates = { USD: 0.00261, EUR: 0.00240 };
 
 const pricesAMD = [
   { guests: 1, price: 30000 },
@@ -1421,11 +1431,10 @@ function renderPricing() {
         <div class="price-guests">${item.guests}</div>
         <div class="price-guests-label">${t.guest_label}</div>
         <div class="price-amount"><span class="currency-symbol">${symbol}</span>${amount}</div>
-        <div class="price-night" data-i18n="price_night">${t.price_note ? '/ Գիշեր' : '/ Night'}</div>
+        <div class="price-night">/ Գիշեր</div>
       </div>`;
   }).join('');
 
-  // Update rate info
   const rateEl = document.getElementById('rateInfo');
   if (currentCurrency !== 'AMD') {
     const rate = currentCurrency === 'USD' ? exchangeRates.USD : exchangeRates.EUR;
@@ -1445,9 +1454,7 @@ async function fetchRates() {
       exchangeRates.EUR = data.rates.EUR;
       renderPricing();
     }
-  } catch (e) {
-    // use fallback
-  }
+  } catch (e) {}
 }
 
 // ─────────────────────────────────────────────
@@ -1473,6 +1480,9 @@ const galleryImages = [
   'https://i.ibb.co/xSWfHxdg/image.jpg',
   'https://i.ibb.co/4rczG94/2.jpg',
   'https://i.ibb.co/JRLKZ45X/image.jpg',
+  'https://i.ibb.co/mCK8DwQV/1.jpg',
+  'https://i.ibb.co/DHPgrTSy/2.jpg',
+  'https://i.ibb.co/VYJWXMQj/4.jpg',
 ];
 let lbIndex = 0;
 function openLightbox(i) {
